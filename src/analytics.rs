@@ -197,6 +197,9 @@ impl Analytics {
 
     pub fn set_device_id(device_id: &String) {
         Self::with_instance(|analytics| {
+            if analytics.device_id == Variant::from(device_id.as_str()) {
+                return;
+            }
             analytics.device_id = Variant::from(device_id.as_str());
             analytics
                 .signals()

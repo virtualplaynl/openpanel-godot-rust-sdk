@@ -223,6 +223,7 @@ impl OpenPanelTracker {
         let device_id = if config.load("user://tracker.cfg") == Error::OK {
             let id = config.get_value("tracker", "device_id").to_string();
             Analytics::set_device_id(&id);
+            godot_print!("Loaded previous OpenPanel device ID: {}", id);
             Some(id)
         } else {
             None
